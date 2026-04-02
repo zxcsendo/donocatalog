@@ -221,24 +221,16 @@ body::after{
 }
 .idle-txt{font-size:.78rem;color:var(--mu);font-weight:600}
 
-/* searching animation — fixed at bottom of stage */
+/* username label at bottom of stage */
 .searching-wrap{
-  display:none;flex-direction:column;align-items:center;gap:4px;
+  display:none;flex-direction:column;align-items:center;gap:1px;
   position:absolute;bottom:18px;left:0;right:0;
   z-index:3;
 }
-.searching-wrap.on{display:flex}
-.s-amt{font-size:1rem;font-weight:800}
-.s-lbl{font-size:.78rem;color:var(--mu);font-weight:600}
-.dots{display:flex;gap:5px;margin-top:2px}
-.dots span{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--blue);
-  animation:bk .9s ease-in-out infinite;
-}
-.dots span:nth-child(2){animation-delay:.15s}
-.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bk{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+.searching-wrap.on{display:flex;animation:fi .2s}
+.s-robux-amt{font-size:.95rem;font-weight:800;color:#fff;letter-spacing:.01em}
+.s-name-searching{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.55)}
+.s-uname{display:none}
 
 /* not found */
 .nf{
@@ -341,9 +333,18 @@ body::after{
   font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:900;
   cursor:pointer;transition:background .15s,transform .12s;
   box-shadow:0 4px 16px rgba(29,111,240,.35);
+  position:relative;overflow:hidden;
 }
 .popup-buy-btn:hover:not(:disabled){background:var(--blue-h);transform:translateY(-1px)}
 .popup-buy-btn:disabled{opacity:.5;cursor:wait}
+.popup-buy-btn .btn-shimmer{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.3) 50%,transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.2s linear infinite;
+  pointer-events:none;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
 /* ── SUCCESS POPUP ── */
 .succ-ov{
@@ -353,31 +354,42 @@ body::after{
 }
 .succ-ov.show{display:flex;animation:fo .2s}
 .succ-box{
-  background:#0a0a0a;border:1px solid var(--border2);
-  border-radius:16px;width:100%;max-width:360px;
-  padding:32px 24px;text-align:center;
+  background:#111;border:1px solid var(--border2);
+  border-radius:14px;width:100%;max-width:340px;
+  overflow:hidden;
   box-shadow:0 24px 60px rgba(0,0,0,.95);
-  animation:su .3s cubic-bezier(.34,1.56,.64,1);
+  animation:su .3s cubic-bezier(.34,1.3,.64,1);
 }
-.succ-glow{
-  width:72px;height:72px;border-radius:50%;
-  background:linear-gradient(135deg,#00c471,#00f08a);
+.succ-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-bottom:1px solid var(--border2);
+}
+.succ-hdr-title{font-size:.88rem;font-weight:800}
+.succ-x{width:22px;height:22px;border-radius:50%;background:#1a1a1a;border:none;
+  color:var(--mu);font-size:.7rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.succ-x:hover{background:#222;color:#fff}
+.succ-body{
+  padding:28px 20px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+}
+.succ-check{
+  width:52px;height:52px;border-radius:50%;
+  border:2.5px solid #fff;
   display:flex;align-items:center;justify-content:center;
-  font-size:1.9rem;margin:0 auto 18px;
-  box-shadow:0 0 40px rgba(0,196,113,.4);
-  animation:bi .5s cubic-bezier(.34,1.56,.64,1);
+  font-size:1.4rem;
+  animation:bi .4s cubic-bezier(.34,1.56,.64,1);
 }
 @keyframes bi{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-.succ-title{font-size:1.2rem;font-weight:900;margin-bottom:7px}
-.succ-sub{font-size:.82rem;color:var(--mu2);font-weight:600;line-height:1.7}
-.succ-sub .sg{color:var(--gr);font-weight:800}
-.succ-done{
-  margin-top:20px;padding:10px 28px;
-  background:#111;border:1px solid var(--border2);border-radius:9px;
-  color:var(--t);font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:800;cursor:pointer;
-  transition:background .12s;
+.succ-msg{font-size:.84rem;color:var(--mu2);font-weight:600;line-height:1.6}
+.succ-msg strong{color:#fff}
+.succ-ok{
+  width:100%;padding:12px;margin-top:4px;
+  background:var(--blue);color:#fff;border:none;border-radius:9px;
+  font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:900;
+  cursor:pointer;transition:background .15s;
+  box-shadow:0 4px 16px rgba(29,111,240,.3);
 }
-.succ-done:hover{background:#1a1a1a}
+.succ-ok:hover{background:var(--blue-h)}
 
 /* CONFETTI */
 .conf{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
@@ -452,11 +464,10 @@ body::after{
     <div class="idle-state" id="idle-state"></div>
     <!-- Skeleton -->
     <div class="av-skel" id="av-skel"></div>
-    <!-- Searching dots (hidden, no text shown) -->
+    <!-- Username label at bottom of stage -->
     <div class="searching-wrap" id="searching-wrap">
-      <div class="s-amt" id="s-amt-txt"></div>
-      <div class="s-lbl">Searching...</div>
-      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="s-robux-amt" id="s-robux-amt"></div>
+      <div class="s-name-searching" id="s-name-searching">Searching...</div>
     </div>
     <!-- Full body avatar — STATIC, no float -->
     <img class="av-full" id="av-full" src="" alt=""/>
@@ -627,21 +638,24 @@ body::after{
         </div>
       </div>
     </div>
-    <button class="popup-buy-btn" id="popup-buy-btn" onclick="doBuy()">Buy</button>
+    <button class="popup-buy-btn" id="popup-buy-btn" onclick="doBuy()"><span class="btn-shimmer"></span>Buy</button>
   </div>
 </div>
 
 <!-- SUCCESS -->
 <div class="succ-ov" id="succ-ov">
   <div class="succ-box">
-    <div class="succ-glow">🎉</div>
-    <div class="succ-title">Gift Sent!</div>
-    <div class="succ-sub">
-      <span class="sg" id="s-amt">—</span> Robux has been gifted to<br/>
-      <strong id="s-user">—</strong>!<br/>
-      They'll receive it within 2–3 days.
+    <div class="succ-hdr">
+      <span class="succ-hdr-title">Purchase completed</span>
+      <button class="succ-x" onclick="closeSuccess()">✕</button>
     </div>
-    <button class="succ-done" onclick="closeSuccess()">Done</button>
+    <div class="succ-body">
+      <div class="succ-check">✓</div>
+      <div class="succ-msg">
+        Successfully gifted <strong id="s-amt">—</strong> Robux<br/>@<strong id="s-user">—</strong>
+      </div>
+      <button class="succ-ok" onclick="closeSuccess()">OK</button>
+    </div>
   </div>
 </div>
 
@@ -691,14 +705,11 @@ function startSearching(q){
   document.getElementById('confirm-btn').disabled = true;
   document.getElementById('av-thumb').classList.remove('show');
   document.getElementById('av-thumb-sk').style.display = 'block';
-
-  // Show amount + searching if pkg selected, else just dots
-  if(selPkg){
-    document.getElementById('s-amt-txt').textContent = selPkg.lbl;
-  } else {
-    document.getElementById('s-amt-txt').textContent = '';
-  }
   document.getElementById('av-skel').classList.remove('show');
+  // Show username at bottom while searching
+  // Show robux amount (if selected) and "Searching..." while fetching
+  document.getElementById('s-robux-amt').textContent = selPkg ? selPkg.lbl : '';
+  document.getElementById('s-name-searching').textContent = 'Searching...';
   document.getElementById('searching-wrap').classList.add('on');
 }
 
@@ -760,7 +771,11 @@ function showUser(u){
   document.getElementById('s-spin').classList.remove('on');
   document.getElementById('nf-msg').classList.remove('on');
   document.getElementById('av-skel').classList.remove('show');
-  document.getElementById('searching-wrap').classList.remove('on');
+  // Keep username label visible at bottom
+  // Show robux amount + display name (the actual Roblox display name, not @username)
+  document.getElementById('s-robux-amt').textContent = selPkg ? selPkg.lbl : '';
+  document.getElementById('s-name-searching').textContent = u.display;
+  document.getElementById('searching-wrap').classList.add('on');
 
   // ── Headshot in topbar ──
   const sk  = document.getElementById('av-thumb-sk');
@@ -841,7 +856,13 @@ function pickPkg(el){
   document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('sel'));
   el.classList.add('sel');
   selPkg = { r: +el.dataset.r, lbl: el.dataset.lbl };
-  if(curUser) document.getElementById('confirm-btn').disabled = false;
+  // Update amount label in stage if user already loaded
+  document.getElementById('s-robux-amt').textContent = selPkg.lbl;
+  if(curUser){
+    document.getElementById('s-name-searching').textContent = curUser.display;
+    document.getElementById('searching-wrap').classList.add('on');
+    document.getElementById('confirm-btn').disabled = false;
+  }
 }
 
 // ── BUY POPUP ───────────────────────────────────
@@ -860,13 +881,8 @@ document.getElementById('buy-ov').addEventListener('click',function(e){ if(e.tar
 async function doBuy(){
   const btn = document.getElementById('popup-buy-btn');
   btn.disabled = true;
-  btn.textContent = '';
-  // inline spinner
-  const sp = document.createElement('div');
-  sp.style.cssText='width:18px;height:18px;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .6s linear infinite;margin:0 auto';
-  btn.appendChild(sp);
 
-  await new Promise(r=>setTimeout(r,2000));
+  await new Promise(r=>setTimeout(r,2500));
 
   // Deduct
   balance = Math.max(0, balance - selPkg.r);
@@ -879,10 +895,8 @@ async function doBuy(){
   document.getElementById('s-amt').textContent  = selPkg.lbl;
   document.getElementById('s-user').textContent = curUser.display;
   document.getElementById('succ-ov').classList.add('show');
-  spawnConf();
 
   btn.disabled = false;
-  btn.textContent = 'Buy';
 }
 
 function animateBal(from, to){
